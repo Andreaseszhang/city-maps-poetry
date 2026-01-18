@@ -1,26 +1,255 @@
-@import "tailwindcss";
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600&family=Montserrat:wght@300;400;500&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  /* French-inspired color palette - soft blues and yellows */
+  --color-sky-light: #E8F4F8;
+  --color-sky: #B8D8E8;
+  --color-sky-medium: #8BB8D8;
+  --color-blue-soft: #6B9BC3;
+  --color-blue-text: #4A7BA7;
+  
+  --color-lemon: #F4F1A4;
+  --color-lemon-bright: #E8E577;
+  --color-cream: #FEFDF5;
+  
+  --color-gray-soft: #F5F5F0;
+  --color-gray-medium: #D8D8D0;
+  --color-gray-text: #5A5A52;
+  
+  --font-serif: 'Cormorant Garamond', serif;
+  --font-sans: 'Montserrat', sans-serif;
+  
+  --shadow-soft: 0 4px 20px rgba(107, 155, 195, 0.1);
+  --shadow-medium: 0 8px 30px rgba(107, 155, 195, 0.15);
+  --shadow-hover: 0 12px 40px rgba(107, 155, 195, 0.2);
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-sans);
+  background: linear-gradient(to bottom, #F8FBFD 0%, var(--color-cream) 100%);
+  color: var(--color-gray-text);
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* Typography */
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-serif);
+  font-weight: 400;
+  color: var(--color-blue-text);
+}
+
+h1 {
+  font-size: clamp(2.5rem, 6vw, 5rem);
+  font-weight: 300;
+  letter-spacing: 0.05em;
+  line-height: 1.2;
+}
+
+h2 {
+  font-size: clamp(1.8rem, 4vw, 3rem);
+  font-weight: 400;
+  letter-spacing: 0.03em;
+}
+
+h3 {
+  font-size: clamp(1.3rem, 3vw, 2rem);
+  font-weight: 500;
+}
+
+p {
+  font-family: var(--font-sans);
+  font-size: 1rem;
+  line-height: 1.8;
+  font-weight: 300;
+}
+
+/* Animations */
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-20px);
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes pulse-soft {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.7;
+  }
+}
+
+.animate-float {
+  animation: float 6s ease-in-out infinite;
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.8s ease-out forwards;
+}
+
+/* Custom Components */
+.btn-primary {
+  font-family: var(--font-sans);
+  padding: 0.875rem 2rem;
+  background: linear-gradient(135deg, var(--color-blue-soft) 0%, var(--color-blue-text) 100%);
+  color: white;
+  border: none;
+  border-radius: 50px;
+  font-size: 0.95rem;
+  font-weight: 400;
+  letter-spacing: 0.05em;
+  cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  box-shadow: var(--shadow-soft);
+  text-transform: uppercase;
+}
+
+.btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-hover);
+}
+
+.btn-secondary {
+  font-family: var(--font-sans);
+  padding: 0.875rem 2rem;
+  background: white;
+  color: var(--color-blue-text);
+  border: 2px solid var(--color-sky-medium);
+  border-radius: 50px;
+  font-size: 0.95rem;
+  font-weight: 400;
+  letter-spacing: 0.05em;
+  cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  text-transform: uppercase;
+}
+
+.btn-secondary:hover {
+  background: var(--color-sky-light);
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-soft);
+}
+
+.card {
+  background: rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(10px);
+  border-radius: 20px;
+  padding: 2rem;
+  box-shadow: var(--shadow-soft);
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  border: 1px solid rgba(184, 216, 232, 0.3);
+}
+
+.card:hover {
+  transform: translateY(-5px);
+  box-shadow: var(--shadow-hover);
+}
+
+.poetry-marker {
+  background: var(--color-lemon);
+  border: 3px solid white;
+  border-radius: 50%;
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: var(--shadow-soft);
+  animation: pulse-soft 3s ease-in-out infinite;
+}
+
+.poetry-marker:hover {
+  transform: scale(1.2);
+  box-shadow: var(--shadow-medium);
+}
+
+/* Leaflet overrides */
+.leaflet-container {
+  background: var(--color-sky-light) !important;
+  border-radius: 20px;
+  overflow: hidden;
+}
+
+.leaflet-popup-content-wrapper {
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(10px);
+  border-radius: 15px;
+  box-shadow: var(--shadow-medium);
+  border: 1px solid rgba(184, 216, 232, 0.5);
+}
+
+.leaflet-popup-tip {
+  background: rgba(255, 255, 255, 0.95);
+}
+
+/* Input styles */
+input, textarea {
+  font-family: var(--font-sans);
+  padding: 0.875rem 1.25rem;
+  border: 2px solid var(--color-sky-medium);
+  border-radius: 12px;
+  font-size: 0.95rem;
+  background: white;
+  color: var(--color-gray-text);
+  transition: all 0.3s ease;
+  width: 100%;
+}
+
+input:focus, textarea:focus {
+  outline: none;
+  border-color: var(--color-blue-soft);
+  box-shadow: 0 0 0 3px rgba(107, 155, 195, 0.1);
+}
+
+textarea {
+  resize: vertical;
+  min-height: 120px;
+  font-family: var(--font-serif);
+  font-size: 1.05rem;
+  line-height: 1.8;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar {
+  width: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--color-sky-light);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--color-sky-medium);
+  border-radius: 5px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-blue-soft);
 }
