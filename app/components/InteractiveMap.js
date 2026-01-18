@@ -2,6 +2,7 @@
 
 import { MapContainer, TileLayer, Marker, Popup, useMapEvents } from 'react-leaflet';
 import { useState, useEffect } from 'react';
+import { createPortal } from 'react-dom';
 import L from 'leaflet';
 import 'leaflet/dist/leaflet.css';
 
@@ -157,99 +158,182 @@ export default function InteractiveMap({ cityId, center, zoom = 13 }) {
             </MapContainer>
 
             {/* Poetry creation form */}
-            {showPoetryForm && (
+            {mounted && showPoetryForm && typeof document !== 'undefined' && createPortal(
                 <div
-                    className="fixed inset-0 bg-black bg-opacity-30 backdrop-blur-sm flex items-center justify-center z-[9999] p-4"
+                    className="fixed inset-0 bg-black/40 backdrop-blur-md flex items-center justify-center z-[99999] p-4 md:p-8"
                     onClick={() => setShowPoetryForm(false)}
+                    style={{ position: 'fixed', top: 0, left: 0, width: '100vw', height: '100vh' }}
                 >
                     <div
-                        className="card max-w-lg w-full animate-fade-in"
+                        className="card max-w-[850px] w-full animate-fade-in"
                         onClick={(e) => e.stopPropagation()}
+                        style={{
+                            maxHeight: '90vh',
+                            overflowY: 'auto',
+                            padding: '0',
+                            boxShadow: '0 25px 80px rgba(0, 0, 0, 0.3)',
+                            border: 'none'
+                        }}
                     >
-                        <h3 className="mb-6 text-center">创作诗歌 / Créer un poème</h3>
-                        <form onSubmit={handleSubmitPoem} className="space-y-4">
-                            <div>
-                                <label
-                                    htmlFor="title"
-                                    style={{
-                                        display: 'block',
-                                        marginBottom: '0.5rem',
-                                        fontSize: '0.9rem',
-                                        color: 'var(--color-blue-text)',
-                                        fontWeight: '500'
-                                    }}
+                        {/* Map Preview Slice */}
+                        <div style={{ height: '300px', width: '100%', position: 'relative', overflow: 'hidden' }}>
+                            {selectedLocation && (
+                                <MapContainer
+                                    center={[selectedLocation.lat, selectedLocation.lng]}
+                                    zoom={15}
+                                    zoomControl={false}
+                                    scrollWheelZoom={false}
+                                    doubleClickZoom={false}
+                                    dragging={false}
+                                    boxZoom={false}
+                                    style={{ height: '100%', width: '100%' }}
                                 >
-                                    标题 (可选)
-                                </label>
-                                <input
-                                    id="title"
-                                    type="text"
-                                    value={newPoem.title}
-                                    onChange={(e) => setNewPoem({ ...newPoem, title: e.target.value })}
-                                    placeholder="为您的诗歌取个名字..."
-                                />
-                            </div>
+                                    <TileLayer
+                                        url="https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png"
+                                    />
+                                    <Marker
+                                        position={[selectedLocation.lat, selectedLocation.lng]}
+                                        icon={L.divIcon({
+                                            className: 'pushpin-marker',
+                                            html: `<div style="transform: translate(-50%, -100%)">
+                                              <svg width="32" height="32" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                                <path d="M12 2C8.13 2 5 5.13 5 9C5 14.25 12 22 12 22C12 22 19 14.25 19 9C19 5.13 15.87 2 12 2ZM12 11.5C10.62 11.5 9.5 10.38 9.5 9C9.5 7.62 10.62 6.5 12 6.5C13.38 6.5 14.5 7.62 14.5 9C14.5 10.38 13.38 11.5 12 11.5Z" fill="#ff4d4d"/>
+                                              </svg>
+                                            </div>`,
+                                            iconSize: [32, 32],
+                                            iconAnchor: [0, 0]
+                                        })}
+                                    />
+                                </MapContainer>
+                            )}
+                            <div style={{
+                                position: 'absolute',
+                                bottom: 0,
+                                left: 0,
+                                right: 0,
+                                height: '40px',
+                                background: 'linear-gradient(to top, white, transparent)',
+                                zIndex: 1000
+                            }} />
+                        </div>
 
-                            <div>
-                                <label
-                                    htmlFor="author"
-                                    style={{
-                                        display: 'block',
-                                        marginBottom: '0.5rem',
-                                        fontSize: '0.9rem',
-                                        color: 'var(--color-blue-text)',
-                                        fontWeight: '500'
-                                    }}
-                                >
-                                    作者 (可选)
-                                </label>
-                                <input
-                                    id="author"
-                                    type="text"
-                                    value={newPoem.author}
-                                    onChange={(e) => setNewPoem({ ...newPoem, author: e.target.value })}
-                                    placeholder="您的名字..."
-                                />
-                            </div>
+                        <div style={{ padding: '2.5rem' }}>
+                            <h3 className="mb-6 text-center" style={{ fontSize: '2rem' }}>创作诗歌 / Créer un poème</h3>
+                            <form onSubmit={handleSubmitPoem} className="space-y-6">
+                                <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                                    <div>
+                                        <label
+                                            htmlFor="title"
+                                            style={{
+                                                display: 'block',
+                                                marginBottom: '0.5rem',
+                                                fontSize: '1rem',
+                                                color: 'var(--color-blue-text)',
+                                                fontWeight: '500'
+                                            }}
+                                        >
+                                            标题 (可选)
+                                        </label>
+                                        <input
+                                            id="title"
+                                            type="text"
+                                            value={newPoem.title}
+                                            onChange={(e) => setNewPoem({ ...newPoem, title: e.target.value })}
+                                            placeholder="为您的诗歌取个名字..."
+                                            style={{ fontSize: '1rem', padding: '1rem 1.25rem' }}
+                                        />
+                                    </div>
 
-                            <div>
-                                <label
-                                    htmlFor="content"
-                                    style={{
-                                        display: 'block',
-                                        marginBottom: '0.5rem',
-                                        fontSize: '0.9rem',
-                                        color: 'var(--color-blue-text)',
-                                        fontWeight: '500'
-                                    }}
-                                >
-                                    诗歌内容 *
-                                </label>
-                                <textarea
-                                    id="content"
-                                    value={newPoem.content}
-                                    onChange={(e) => setNewPoem({ ...newPoem, content: e.target.value })}
-                                    placeholder="在这里写下您的诗歌..."
-                                    required
-                                    rows={6}
-                                />
-                            </div>
+                                    <div>
+                                        <label
+                                            htmlFor="author"
+                                            style={{
+                                                display: 'block',
+                                                marginBottom: '0.5rem',
+                                                fontSize: '1rem',
+                                                color: 'var(--color-blue-text)',
+                                                fontWeight: '500'
+                                            }}
+                                        >
+                                            作者 (可选)
+                                        </label>
+                                        <input
+                                            id="author"
+                                            type="text"
+                                            value={newPoem.author}
+                                            onChange={(e) => setNewPoem({ ...newPoem, author: e.target.value })}
+                                            placeholder="您的名字..."
+                                            style={{ fontSize: '1rem', padding: '1rem 1.25rem' }}
+                                        />
+                                    </div>
+                                </div>
 
-                            <div className="flex gap-3 pt-2">
-                                <button type="submit" className="btn-primary flex-1">
-                                    发布诗歌
-                                </button>
-                                <button
-                                    type="button"
-                                    onClick={() => setShowPoetryForm(false)}
-                                    className="btn-secondary flex-1"
-                                >
-                                    取消
-                                </button>
-                            </div>
-                        </form>
+                                <div>
+                                    <label
+                                        htmlFor="content"
+                                        style={{
+                                            display: 'block',
+                                            marginBottom: '0.5rem',
+                                            fontSize: '1rem',
+                                            color: 'var(--color-blue-text)',
+                                            fontWeight: '500'
+                                        }}
+                                    >
+                                        诗歌内容 *
+                                    </label>
+                                    <textarea
+                                        id="content"
+                                        value={newPoem.content}
+                                        onChange={(e) => setNewPoem({ ...newPoem, content: e.target.value })}
+                                        placeholder="在这里写下您的诗歌..."
+                                        required
+                                        rows={8}
+                                        style={{ fontSize: '1.2rem', padding: '1.25rem' }}
+                                    />
+                                </div>
+
+                                <div className="flex gap-6 pt-4">
+                                    <button
+                                        type="submit"
+                                        className="flex-1"
+                                        style={{
+                                            background: 'var(--color-blue-text)',
+                                            color: 'white',
+                                            border: 'none',
+                                            borderRadius: '12px',
+                                            padding: '0.75rem 1.5rem',
+                                            fontSize: '1rem',
+                                            fontWeight: '500',
+                                            cursor: 'pointer',
+                                            transition: 'all 0.2s'
+                                        }}
+                                    >
+                                        发布诗歌
+                                    </button>
+                                    <button
+                                        type="button"
+                                        onClick={() => setShowPoetryForm(false)}
+                                        className="flex-1"
+                                        style={{
+                                            background: '#f8fafc',
+                                            color: '#1a365d',
+                                            border: '2px solid #e2e8f0',
+                                            borderRadius: '12px',
+                                            padding: '0.75rem 1.5rem',
+                                            fontSize: '1rem',
+                                            fontWeight: '500',
+                                            cursor: 'pointer',
+                                            transition: 'all 0.2s'
+                                        }}
+                                    >
+                                        取消
+                                    </button>
+                                </div>
+                            </form>
+                        </div>
                     </div>
-                </div>
+                </div>,
+                document.body
             )}
 
             {/* Info panel */}

@@ -88,52 +88,59 @@ export default function CityPage() {
                 />
             </div>
 
-            {/* Main content */}
-            <div className="relative z-10 container mx-auto px-6 py-12">
+            {/* Main content - Header part */}
+            <div className="relative z-10">
                 {/* Header */}
-                <div className={`mb-8 ${mounted ? 'animate-fade-in' : 'opacity-0'}`}>
-                    <button
-                        onClick={() => router.push('/')}
-                        className="btn-secondary mb-6"
-                        style={{
-                            padding: '0.625rem 1.5rem',
-                            color: 'var(--color-blue-text)',
-                            fontWeight: '500'
-                        }}
-                    >
-                        ← 返回首页
-                    </button>
+                <div className={`mb-16 mt-32 max-w-6xl mx-auto ${mounted ? 'animate-fade-in' : 'opacity-0'}`}>
+                    <div className="flex justify-start mb-16">
+                        <button
+                            onClick={() => router.push('/')}
+                            className="btn-secondary"
+                            style={{
+                                padding: '0.875rem 2.5rem',
+                                color: 'var(--color-blue-text)',
+                                fontWeight: '500',
+                                backgroundColor: 'white',
+                                border: '1.5px solid var(--color-sky-medium)',
+                                boxShadow: 'var(--shadow-soft)'
+                            }}
+                        >
+                            ← 返回首页
+                        </button>
+                    </div>
 
-                    <div className="text-center mb-8">
-                        <h1 className="mb-3" style={{
-                            fontSize: 'clamp(2rem, 5vw, 3.5rem)',
-                            color: 'var(--color-blue-text)'
+                    <div className="text-center mb-16">
+                        <h1 className="mb-6" style={{
+                            fontSize: 'clamp(2.5rem, 8vw, 5rem)',
+                            color: 'var(--color-blue-text)',
+                            fontWeight: '300',
+                            lineHeight: '1.1'
                         }}>
                             {city.name}
                         </h1>
                         <p style={{
-                            fontSize: '1.5rem',
+                            fontSize: '2rem',
                             fontFamily: 'var(--font-serif)',
                             color: 'var(--color-gray-text)',
-                            marginBottom: '0.5rem',
+                            marginBottom: '1rem',
                             fontWeight: '500'
                         }}>
                             {city.nameZh}
                         </p>
                         <p style={{
-                            fontSize: '1rem',
+                            fontSize: '1.25rem',
                             fontStyle: 'italic',
                             color: 'var(--color-blue-text)',
-                            marginBottom: '1.5rem',
+                            marginBottom: '2.5rem',
                             fontWeight: '400'
                         }}>
                             {city.description}
                         </p>
                         <p style={{
-                            fontSize: '0.95rem',
-                            maxWidth: '600px',
+                            fontSize: '1.1rem',
+                            maxWidth: '800px',
                             margin: '0 auto',
-                            lineHeight: '1.8',
+                            lineHeight: '2',
                             color: 'var(--color-gray-text)',
                             fontWeight: '400'
                         }}>
@@ -141,20 +148,24 @@ export default function CityPage() {
                         </p>
                     </div>
                 </div>
+            </div>
 
-                {/* Map */}
-                <div className={`max-w-6xl mx-auto ${mounted ? 'animate-fade-in' : 'opacity-0'}`}
-                    style={{ animationDelay: '0.2s' }}
-                >
+            {/* Full Width Map Section - Outside the constrained container */}
+            <div className={`w-full h-[750px] relative z-20 ${mounted ? 'animate-fade-in' : 'opacity-0'}`}
+                style={{ animationDelay: '0.2s' }}
+            >
+                <div className="w-full h-full shadow-2xl">
                     <InteractiveMap
                         cityId={cityId}
                         center={city.center}
                         zoom={city.zoom}
                     />
                 </div>
+            </div>
 
+            <div className="relative z-10 w-[80%] max-w-6xl mx-auto">
                 {/* Additional info */}
-                <div className={`max-w-4xl mx-auto mt-12 grid grid-cols-1 md:grid-cols-2 gap-6 ${mounted ? 'animate-fade-in' : 'opacity-0'}`}
+                <div className={`py-24 grid grid-cols-1 md:grid-cols-2 gap-6 ${mounted ? 'animate-fade-in' : 'opacity-0'}`}
                     style={{ animationDelay: '0.4s' }}
                 >
                     <div className="card">
@@ -172,23 +183,23 @@ export default function CityPage() {
                             City Maps Poetry est un projet qui combine la géographie
                             et la création littéraire. Chaque marqueur représente une
                             histoire unique, un souvenir précieux ou un moment d'inspiration.
-                            Ici, la ville n'est pas seulement un espace, mais un porteur d'émotions.
+                            Ici, la ville n'est pas seulement un espace, mas un porteur d'émotions.
                         </p>
                     </div>
                 </div>
-            </div>
 
-            {/* Footer */}
-            <footer className="relative z-10 text-center py-12 mt-16">
-                <p style={{
-                    fontSize: '0.85rem',
-                    color: 'var(--color-gray-text)',
-                    opacity: 0.7,
-                    letterSpacing: '0.1em'
-                }}>
-                    CITY MAPS POETRY © 2026
-                </p>
-            </footer>
+                {/* Footer */}
+                <footer className="relative z-10 text-center py-12 mt-16">
+                    <p style={{
+                        fontSize: '0.85rem',
+                        color: 'var(--color-gray-text)',
+                        opacity: 0.7,
+                        letterSpacing: '0.1em'
+                    }}>
+                        CITY MAPS POETRY © 2026
+                    </p>
+                </footer>
+            </div>
         </div>
     );
 }
